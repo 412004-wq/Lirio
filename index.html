@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MBTI 狼人殺 Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>MBTI 智能補位 — 狼人殺（純前端 Demo）</h1>
+    <div class="controls">
+      <label>模式
+        <select id="modeSelect">
+          <option value="12">12 人局</option>
+          <option value="6">6 人黃昏</option>
+        </select>
+      </label>
+      <label>真人數
+        <input id="humanCount" type="number" min="0" max="12" value="4" />
+      </label>
+      <button id="startBtn">啟動遊戲</button>
+      <button id="toggleDayBtn">切換 白天/黑夜</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <aside class="seats" id="seats"></aside>
+
+    <section class="chat-area">
+      <div class="chat" id="chat"></div>
+      <div class="input-area">
+        <div class="status" id="turnStatus">尚未開始</div>
+        <textarea id="messageInput" placeholder="等待發言..." disabled></textarea>
+        <div class="input-actions">
+          <button id="sendBtn" disabled>Send</button>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="debug">
+      <h3>系統面板</h3>
+      <div id="log"></div>
+    </aside>
+  </main>
+
+  <div id="revealOverlay" class="reveal-overlay hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
